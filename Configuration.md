@@ -48,7 +48,7 @@ classes:
 A class is a set of parameter that define the complete configuration of terraform-validator.
 
 #### files
-Files is a map of filename that contains what rules define each files. 
+files is a map of filename that contains what rules define each files. 
 * `mandatory`: set if the file is mandatory.                            
   Type: `boolean`                          
   Default: `false`
@@ -81,10 +81,13 @@ Files is a map of filename that contains what rules define each files.
 ```
 
 #### ensure_terraform_version
+Configure terraform-validator in order to ensure (or not) if the terraform version has been set.
 
 #### ensure_providers_version
+Configure terraform-validator in order to ensure (or not) if the providers versions has been set.
 
 #### block_pattern_name
+Configure the pattern that should match each terraform resources.
 
 ### Recursivity and configuration
 
