@@ -103,8 +103,30 @@ Configure terraform-validator in order to ensure (or not) if the providers versi
 Configure the pattern that should match each terraform resources.
 
 ### Recursivity and configuration
+Each time you define a new class in your `.terraform-validator.yaml`, this is added to terraform-validator configuration for the current directory and its sub-directories.
 
+for example, here is my root directory configuration file:
+```
+classes:
+  cust1:
+    files:
+      default:
+        authorized_blocks:
+          - variable
+          - output
+          - provider
+          - terraform
+          - module
+          - data
+          - locals
+    ensure_providers_version: true
+    ensure_terraform_version: true
+    block_pattern_name: "^[a-z0-9-]*$"
+```
 
+Starting from the root directory and for all its sub-directories, `cust1` class will be available.
+
+If a sub-directory define another `cust1` this will replace this configuration for this sub-directory and its own sub-directories.
 
 ## `current_folder_class`
 *Type: `string`*
