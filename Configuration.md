@@ -22,17 +22,14 @@ classes:
         mandatory: true
         authorized_blocks: 
           - output
-      
       providers.tf: 
         mandatory: true
         authorized_blocks: 
           - provider
-      
       backend.tf: 
         mandatory: true
         authorized_blocks: 
           - terraform
-      
       default: 
         mandatory: false
         authorized_blocks: 
@@ -50,11 +47,11 @@ A class is a set of parameter that define the complete configuration of terrafor
 #### files
 files is a map of filename that contains what rules define each files. 
 * `mandatory`: set if the file is mandatory.                            
-  Type: `boolean`                          
-  Default: `false`
+  *Type: `boolean`*                          
+  *Default: `false`*
 * `authorized_blocks`: is a list of authorized terraform block types.                          
-  Type: `List`                    
-  Default: `<empty>`                    
+  *Type: `List`*                    
+  *Default: `<empty>`*                    
   available terraform block types:
     * variable
     * output
@@ -64,6 +61,8 @@ files is a map of filename that contains what rules define each files.
     * module
     * data
     * locals
+
+If a match does not match exactly one of the files, the configuration will be taken from `default`.
 
 ```
 # .terraform-validator.yaml
@@ -77,16 +76,30 @@ files is a map of filename that contains what rules define each files.
         mandatory: true,
         authorized_blocks: 
           - variable
+      # other files will match default config
+      default: 
+        mandatory: false
+        authorized_blocks: 
+          - resource
+          - module
+          - data
+          - locals
 ...
 ```
 
 #### ensure_terraform_version
+*Type: `boolean`*                 
+*Default: `false`*                  
 Configure terraform-validator in order to ensure (or not) if the terraform version has been set.
 
 #### ensure_providers_version
+*Type: `boolean`*                 
+*Default: `false`*    
 Configure terraform-validator in order to ensure (or not) if the providers versions has been set.
 
 #### block_pattern_name
+*Type: `string`*                 
+*Default: `^[a-z0-9_]*$`*    
 Configure the pattern that should match each terraform resources.
 
 ### Recursivity and configuration
@@ -94,7 +107,8 @@ Configure the pattern that should match each terraform resources.
 
 
 ## `current_folder_class`
-**Type: string**                       
+*Type: `string`*
+*Default: `default`*                       
 The `current_folder_class` permit you to select the configuration class you want to use in the current folder.
 
 ```
