@@ -107,6 +107,7 @@ Each time you define a new class in your `.terraform-validator.yaml`, this is ad
 
 for example, here is my root directory configuration file:
 ```
+# .terraform-validator.yaml
 classes:
   cust1:
     files:
@@ -126,7 +127,7 @@ classes:
 
 Starting from the root directory and for all its sub-directories, `cust1` class will be available.
 
-If a sub-directory define another `cust1` this will replace this configuration for this sub-directory and its own sub-directories.
+If a sub-directory define another `cust1`, it will replace this configuration for this sub-directory and its own sub-directories.
 
 ## `current_folder_class`
 *Type: `string`*
