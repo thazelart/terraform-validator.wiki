@@ -12,6 +12,6 @@ Terraform is a Go library that help you ensure that a terraform folder answer to
  * [x] ensure that mandatory `.tf` files are present
  * [x] ensure that a terraform version has been set
  * [x] ensure that the providers version has been set
- * [x] layering is handled (you can check terraform folders recursively)
+ * [x] layered terraform folders (test recursively)
 
 :warning: **Terraform 0.12+ is supported only by the versions 2.0.0 and higher**.
